@@ -1,0 +1,21 @@
+#+title: Desenvolvendo o blog
+
+* Objetivos
+- Poder escrever em org ou markdown
+- Poder criar templates de maneira fácil
+- Gerar um html estatico com base no que foi escrito
+- Suportar frontmatter
+- hotreload
+
+* Ferramentas
+para fazer o parser de markdown para html eu achei o markdown-clj
+já para escrever os templates tem muitas alternativas. Por enquanto uma coisa que eu vi bastante foi o optimus, mas a principio eu pretendo usar o Selmer com mais alguma coisa.
+
+* Algoritmo
+para processar as paginas:
+lê markdown -> guarda path a partir do root -> processa cabeçalho em frontmatter -> aplica template -> guarda markdown no output+path guardado do markdown
+- [ ] Le markdown
+- [X] guarda path a partir do root
+- [ ] processa frontmatter
+- [ ] aplica template
+- [ ] gera output
