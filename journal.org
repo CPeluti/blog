@@ -14,6 +14,32 @@ já para escrever os templates tem muitas alternativas. Por enquanto uma coisa q
 * Algoritmo
 para processar as paginas:
 lê markdown -> guarda path a partir do root -> processa cabeçalho em frontmatter -> aplica template -> guarda markdown no output+path guardado do markdown
+- [X] Le markdown
+- [X] guarda path a partir do root
+- [X] processa frontmatter
+- [X] aplica template
+- [X] gera output
+
+* Problemas
+O algoritmo inicial meio que funciona, mas na hora de adicionar features extras (por exemplo listar todos os posts) ele fica complicado de expandir. Dito isso, acredito que dê pra melhorar bastante se dividir o processo em fases de processamento (não necessáriamente esses passos são lineares, as vezes podem ser executados em paralelo).
+
+Para conseguir acessar tudo o que eu preciso nos templates, eu irei subdividir igual é feito no hugo:
+- Parametros do site
+- Parametros da página
+** Fases de processamento
+*** Geração do frontmatter
+1. Ler todos os posts
+2. processar o frontmatter de todos os posts
+3. gerar parametros do site
+4. adicionar parametros do site em todos os frontmatter dos posts
+*** Conversão para HTML
+*** Aplicar templates
+*** Gerar HTML
+
+** Parametros do site
+É onde ficará armazenado dados como listagem de posts, url inicial, autor, titulo do site, etc.
+** Parametros do frontmatter
+É onde ficará armazenado dados relativos a cada post, como titulo do post, thumbnail, data, etc.
 - [ ] Le markdown
 - [X] guarda path a partir do root
 - [ ] processa frontmatter
